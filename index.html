@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>TSUBAME-BEAT（ツバメビート）| 緑と紺の誇りをひとつにする野球応燕アプリ</title>
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-deep: #061224;
+      --green: #007A4D;
+      --green-light: #00A368;
+      --green-soft: #E8F7F1;
+      --crimson: #D91E36;
+      --gold: #F5B700;
+      --ink: #161B26;
+      --muted: #525D70;
+      --bg: #F6F8FB;
+      --card: #FFFFFF;
+      --border: #E1E7F0;
+      --shadow: 0 20px 44px rgba(11, 31, 58, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(0, 122, 77, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), #005C3A);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(0, 122, 77, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 122, 77, 0.36);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 85% 18%, rgba(0, 122, 77, 0.14), transparent 48%),
+                  radial-gradient(circle at 12% 80%, rgba(11, 31, 58, 0.08), transparent 45%),
+                  linear-gradient(180deg, #EDF8F3 0%, #F6F8FB 100%);
+      padding: 72px 24px 92px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid rgba(0, 122, 77, 0.28);
+      color: var(--green);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(11, 31, 58, 0.06);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p.lead {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Phone Mockup */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .phone-frame {
+      width: 324px;
+      background: var(--navy-deep);
+      border-radius: 44px;
+      padding: 14px;
+      box-shadow: 0 28px 60px rgba(6, 18, 36, 0.28), 0 0 0 2px #1F3659;
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 118px;
+      height: 22px;
+      background: var(--navy-deep);
+      border-radius: 0 0 14px 14px;
+      margin: 0 auto 8px;
+    }
+
+    .phone-screen {
+      background: #fff;
+      border-radius: 30px;
+      overflow: hidden;
+      min-height: 545px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-topbar {
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: #fff;
+      padding: 16px 18px 14px;
+    }
+
+    .app-topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      opacity: 0.92;
+      margin-bottom: 6px;
+    }
+
+    .live-pill {
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+    }
+
+    .scoreboard-mini {
+      background: rgba(0, 0, 0, 0.26);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .score-num {
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
+
+    .app-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #EEF2F7;
+      padding: 4px;
+      margin: 12px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .app-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 4px;
+      border-radius: 9px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .app-tab-btn.active {
+      background: #fff;
+      color: var(--green);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .app-body {
+      padding: 4px 16px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chant-box {
+      background: var(--green-soft);
+      border: 1px solid rgba(0, 122, 77, 0.22);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .chant-box small {
+      color: var(--green);
+      font-weight: 800;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .chant-lyrics {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--navy);
+    }
+
+    .umbrella-trigger {
+      width: 100%;
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-weight: 900;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 122, 77, 0.28);
+      transition: transform 0.1s;
+    }
+
+    .umbrella-trigger:active {
+      transform: scale(0.96);
+    }
+
+    .umbrella-meter {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .umbrella-meter strong {
+      color: var(--green);
+      font-size: 1.15rem;
+    }
+
+    .feed-item {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+      font-size: 0.8rem;
+    }
+
+    .feed-item:last-child {
+      border-bottom: none;
+    }
+
+    .feed-user {
+      font-weight: 800;
+      color: var(--green);
+      margin-right: 6px;
+    }
+
+    .spot-card {
+      background: #F4F7FB;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .spot-card strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    /* Section General */
+    section {
+      padding: 84px 24px;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 54px;
+    }
+
+    .section-kicker {
+      color: var(--green);
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: rgba(0, 122, 77, 0.3);
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--green-soft);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Culture Banner */
+    .culture-section {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, #004E32 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .culture-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .culture-section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .culture-section p {
+      opacity: 0.92;
+      margin-bottom: 24px;
+      font-size: 1.02rem;
+    }
+
+    .culture-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .culture-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.11);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .rank-card {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .rank-card h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .rank-tier {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F4F7FB;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .rank-badge {
+      background: var(--green);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Voices */
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .voice-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .voice-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    .voice-meta strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .voice-meta span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      padding: 0 24px 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* CTA */
+    .cta-box {
+      background: linear-gradient(135deg, #E8F7F1 0%, #EEF3FA 100%);
+      border: 2px solid rgba(0, 122, 77, 0.24);
+      border-radius: 28px;
+      padding: 56px 32px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep);
+      color: #9AA5B8;
+      padding: 48px 24px 36px;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #1C2E4A;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #9AA5B8;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .disclaimer {
+      max-width: 1160px;
+      margin: 0 auto;
+      font-size: 0.78rem;
+      color: #707E94;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 18, 36, 0.68);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-backdrop.show {
+      display: grid;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 430px;
+      width: 100%;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .culture-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Swallow Silhouette & Umbrella Motif SVG -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M3 13C7.5 11.5 10.5 8 13.5 4.5C13 8.5 14.5 10.5 21 9.5C16.5 12.5 14.5 15 15 19.5C12.2 16 9.5 15 3 13Z" fill="#FFFFFF"/>
+            <circle cx="17.5" cy="6.5" r="1.5" fill="#F5B700"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">TSUBAME-BEAT</span>
+          <span class="brand-sub">緑と紺の誇りをつなぐ野球応燕アプリ</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">アプリ機能</a>
+        <a href="#culture">応燕カルチャー</a>
+        <a href="#voices">ファンの声</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+
+      <button class="btn btn-primary" onclick="openGuideModal()">Web版を体験する</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span>☂</span> 夜空に咲く傘の花！つばめファン専用応燕プラットフォーム
+        </div>
+        <h1>
+          夜風のスタンドも、<br />
+          自宅のリビングも、<br />
+          <span>歓喜の傘</span>でひとつに。
+        </h1>
+        <p class="lead">
+          「TSUBAME-BEAT（ツバメビート）」は、緑と紺のユニフォームに身を包み、逆境から何度でも羽ばたくつばめ軍団を愛するファンのための応燕シンクロアプリ。得点時の傘ダンス連動から、銀杏並木が美しい杜のボールパーク周辺ガイドまでこれひとつで楽しめます。
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openGuideModal()">今すぐ無料で始める</button>
+          <a href="#features" class="btn btn-outline">主な機能を見る</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>16.2万+</strong>
+            <span>登録つばめファン</span>
+          </div>
+          <div class="stat-item">
+            <strong>98.4%</strong>
+            <span>応燕シンクロ満足度</span>
+          </div>
+          <div class="stat-item">
+            <strong>全試合連動</strong>
+            <span>リアルタイム実況＆傘演出</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Smartphone Mockup -->
+      <div class="phone-wrap">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="app-topbar">
+              <div class="app-topbar-row">
+                <span>杜のオープンスタジアム</span>
+                <span class="live-pill">7回裏 ラッキーセブン</span>
+              </div>
+              <div class="scoreboard-mini">
+                <span>つばめ軍団</span>
+                <span class="score-num">5 - 3</span>
+                <span>ビジター</span>
+              </div>
+            </div>
+
+            <div class="app-tabs" role="tablist">
+              <button class="app-tab-btn active" onclick="switchTab('umbrella', this)">傘ダンス同期</button>
+              <button class="app-tab-btn" onclick="switchTab('navi', this)">杜の球場ナビ</button>
+              <button class="app-tab-btn" onclick="switchTab('feed', this)">応燕タイムライン</button>
+            </div>
+
+            <div class="app-body">
+              <!-- Tab 1: Umbrella Sync -->
+              <div id="tab-umbrella" class="tab-panel active">
+                <div class="chant-box">
+                  <small>♪ 得点＆ラッキーセブン音頭 発動中！</small>
+                  <div class="chant-lyrics">
+                    「夜空に広げろ緑の傘を！<br />
+                    音頭のリズムに想いを乗せて、勝利の風を巻き起こせ！」
+                  </div>
+                </div>
+                <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">
+                  得点の瞬間にスタンド一面に広がる伝統の「傘踊り」を、スマホ画面のアニメーションとリズム振動で完全再現！
+                </p>
+                <button class="umbrella-trigger" onclick="waveUmbrella()">
+                  ☂️ 歓喜の傘を振って応燕！
+                </button>
+                <div class="umbrella-meter">
+                  あなたの本日の傘ダンス：<strong id="umbrella-count">32</strong> 回<br />
+                  <span>同時シンクロ中の仲間：12,480人</span>
+                </div>
+              </div>
+
+              <!-- Tab 2: Stadium Navi -->
+              <div id="tab-navi" class="tab-panel">
+                <div class="spot-card">
+                  <strong>🌳 銀杏並木アプローチの混雑予報</strong>
+                  最寄り各駅からの徒歩ルート混雑度・開場前の穴場カフェ情報
+                </div>
+                <div class="spot-card">
+                  <strong>🌭 ナイトゲーム名物グルメマップ</strong>
+                  開放感あふれる屋外スタンドで味わう人気ソーセージ盛りの待ち時間表示
+                </div>
+                <div class="spot-card">
+                  <strong>🎆 夏の打ち上げ花火＆座席ビュー</strong>
+                  イニング間の夜空花火が見やすいおすすめエリアと座席からの視界写真
+                </div>
+              </div>
+
+              <!-- Tab 3: Timeline -->
+              <div id="tab-feed" class="tab-panel">
+                <div class="feed-item">
+                  <span class="feed-user">@みどりのつばめ党</span>
+                  <span>7回裏の連続タイムリー最高！！外野スタンド一面の緑の傘が綺麗すぎる！</span>
+                </div>
+                <div class="feed-item">
+                  <span class="feed-user">@ナイトゲーム好き</span>
+                  <span>残業帰りに電車からスマホで傘ダンス参加！この粘り強さがたまらない！</span>
+                </div>
+                <div class="feed-item">
+                  <span class="feed-user">@マスコット推し</span>
+                  <span>今日のくるりんぱチャレンジ惜しかった〜！終盤の継投陣も全力応燕！</span>
+                </div>
+              </div>
+
+              <div style="text-align:center; font-size:0.72rem; color:#8A94A6; padding-top:8px; border-top:1px solid #EEF2F7;">
+                ※画面内のボタンをタップして操作を体験できます
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">FEATURES</span>
+        <h2>つばめ愛を加速させる4つの応燕機能</h2>
+        <p>開放的な屋外ナイトゲームの臨場感も、離れた場所からの熱い声援も、ファンの絆を深める仕掛けに詰め込みました。</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">☂️</div>
+          <h3>リアルタイム傘ダンス同期</h3>
+          <p>得点シーンやラッキーセブンの音頭に合わせて、スマホ画面に色とりどりの傘が開花。本物のミニ傘がなくても自宅からスタンドの一体感を味わえます。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌲</div>
+          <h3>杜のボールパーク散策ガイド</h3>
+          <p>銀杏並木を抜けてスタジアムへ向かう快適ルート案内、人気スタジアムグルメの行列状況、座席からの視界レビューまで観戦当日の行動をスマートに支援します。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🐧</div>
+          <h3>つばめマスコット・毎日チャレンジ</h3>
+          <p>愛嬌たっぷりのつばめマスコットにちなんだ「空中くるりんぱ」ミニゲームや、試合前のスタメン予想・ヒーロー当てクイズで毎日ポイントが貯まります。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>「応燕」観戦ログ＆勝率カレンダー</h3>
+          <p>現地観戦と中継観戦の記録を自動集計。あなたが応燕した試合のチーム勝率や、よく観に行く曜日・打線の爆発度合いをグラフで楽しく振り返れます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Culture & Gamification Section -->
+  <section id="culture" class="culture-section">
+    <div class="container culture-grid">
+      <div>
+        <span style="font-weight:800; letter-spacing:0.12em; color:var(--gold); font-size:0.85rem;">SWALLOW SPIRIT</span>
+        <h2>勝ち負けを超えて愛される、温かく熱い応燕スタイル。</h2>
+        <p>
+          緑豊かな杜のスタジアムに吹き抜ける心地よい夜風、ピンチでも笑顔を絶やさず選手を後押しする温かい声援、そして得点と同時に一斉に咲く傘の花。TSUBAME-BEATは、そんな唯一無二の観戦文化をデジタルでつなぎます。
+        </p>
+        <ul class="culture-list">
+          <li>✓ 選手別ヒッティングマーチ＆チャンステーマ歌詞の自動表示</li>
+          <li>✓ 観戦仲間とマイ傘デザインをカスタムして共有できる「マイ傘工房」</li>
+          <li>✓ ナイトゲーム後の余韻を語り合う試合別チャットルーム</li>
+        </ul>
+      </div>
+
+      <div class="rank-card">
+        <h3>つばめファン・応燕ステータス</h3>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">
+          日々の応燕アクションや観戦チェックインでランクが上昇！
+        </p>
+        <div class="rank-tier">
+          <div>
+            <strong>Rank 1：ひなつばめビギナー</strong><br />
+            <span style="font-size:0.78rem; color:var(--muted);">初回ログイン＆傘ダンス体験完了</span>
+          </div>
+          <span class="rank-badge">STAGE 1</span>
+        </div>
+        <div class="rank-tier">
+          <div>
+            <strong>Rank 15：外野スタンドの常連</strong><br />
+            <span style="font-size:0.78rem; color:var(--muted);">通算15試合応燕＆応援歌コンプリート</span>
+          </div>
+          <span class="rank-badge">STAGE 2</span>
+        </div>
+        <div class="rank-tier" style="border:1.5px solid var(--gold); background:#FFFDF4;">
+          <div>
+            <strong>Rank 50：伝説の黄金つばめ（マスター）</strong><br />
+            <span style="font-size:0.78rem; color:var(--muted);">シーズン完走＆歓喜の傘ダンス1,000回達成</span>
+          </div>
+          <span class="rank-badge" style="background:var(--gold); color:var(--navy-deep);">MASTER</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- User Voices -->
+  <section id="voices">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">USER VOICES</span>
+        <h2>愛用しているファンのリアルな声</h2>
+        <p>スタンドで声を枯らす現地派から、テレビや配信で見守る自宅派まで幅広く利用されています。</p>
+      </div>
+
+      <div class="voices-grid">
+        <div class="voice-card">
+          <div class="voice-header">
+            <div class="avatar">緑</div>
+            <div class="voice-meta">
+              <strong>30代・会社員ファン</strong>
+              <span>仕事帰りのナイトゲーム観戦派</span>
+            </div>
+          </div>
+          <p style="font-size:0.92rem; color:var(--muted);">
+            「平日のナイター観戦前にスタジアムグルメの混雑状況がすぐ分かるのが便利です。終盤の逆転劇で周りのファンと一緒にアプリ連動で盛り上がる瞬間が最高です！」
+          </p>
+        </div>
+
+        <div class="voice-card">
+          <div class="voice-header">
+            <div class="avatar">傘</div>
+            <div class="voice-meta">
+              <strong>20代・学生ファン</strong>
+              <span>自宅配信＆ビジター遠征派</span>
+            </div>
+          </div>
+          <p style="font-size:0.92rem; color:var(--muted);">
+            「一人暮らしの部屋で観戦していても、得点した瞬間にスマホの傘ダンス通知が来て一気に一体感が生まれます。若手選手の応援歌もこのアプリで全部覚えました。」
+          </p>
+        </div>
+
+        <div class="voice-card">
+          <div class="voice-header">
+            <div class="avatar">燕</div>
+            <div class="voice-meta">
+              <strong>40代・ファミリー層</strong>
+              <span>週末のデーゲーム観戦派</span>
+            </div>
+          </div>
+          <p style="font-size:0.92rem; color:var(--muted);">
+            「子どもと一緒に毎日くるりんぱミニゲームで遊んでいます。観戦記録の勝率カレンダーが家族の思い出アルバム代わりになっていて毎試合欠かせません。」
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">FAQ</span>
+        <h2>よくある質問</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>利用料金はかかりますか？</span>
+            <span>＋</span>
+          </button>
+          <div class="faq-a">
+            基本機能（傘ダンス同期、応援歌ガイド、応燕タイムライン、観戦ログ）はすべて無料でご利用いただけます。さらに過去の全試合データ詳細分析や限定マイ傘スキンが使えるサポーターズパス（月額450円）も用意しています。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>球場に行けない日でも楽しめますか？</span>
+            <span>＋</span>
+          </button>
+          <div class="faq-a">
+            はい！テレビ中継やネット配信に合わせて、離れていてもリアルタイムで傘ダンス演出やチャンステーマのタイミングを仲間と共有できます。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>どのような端末で利用できますか？</span>
+            <span>＋</span>
+          </button>
+          <div class="faq-a">
+            最新のスマートフォンおよびタブレットのWebブラウザからインストール不要ですぐに起動できるPWA（プログレッシブWebアプリ）形式で提供しています。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA (No Store Links) -->
+  <section>
+    <div class="container">
+      <div class="cta-box">
+        <h2>さあ、次のプレイボールで歓喜の傘を咲かせよう。</h2>
+        <p>ブラウザからワンタップでホーム画面に追加可能。緑と紺の熱い応燕コミュニティに今すぐ参加しよう！</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" onclick="openGuideModal()">Webアプリを今すぐ起動する</button>
+          <a href="#features" class="btn btn-outline">機能一覧をもう一度見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#fff; font-size:1.1rem;">TSUBAME-BEAT（ツバメビート）</strong>
+        <p style="margin-top:4px;">緑と紺の誇りをひとつにする野球応燕コミュニティアプリ</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">アプリ機能</a>
+        <a href="#culture">応燕カルチャー</a>
+        <a href="#voices">ファンの声</a>
+        <a href="#faq">よくある質問</a>
+        <a href="javascript:void(0)" onclick="openGuideModal()">利用ガイド・規約</a>
+      </div>
+    </div>
+    <p class="disclaimer">
+      ※本Webページは架空の応援アプリケーションの紹介デモページです。実在の団体・企業・施設とは一切関係ありません。
+    </p>
+  </footer>
+
+  <!-- Modal -->
+  <div id="guideModal" class="modal-backdrop" onclick="closeGuideModal(event)">
+    <div class="modal-card">
+      <div style="font-size:2.4rem; margin-bottom:10px;">☂️⚾️</div>
+      <h3 style="font-size:1.3rem; font-weight:900; color:var(--navy); margin-bottom:8px;">
+        TSUBAME-BEAT 利用スタート案内
+      </h3>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:20px;">
+        こちらは架空アプリのデモ紹介ページです。ブラウザの「ホーム画面に追加」からアプリのように起動できる設計となっています。
+      </p>
+      <div style="background:var(--green-soft); padding:16px; border-radius:14px; margin-bottom:20px; font-weight:800; color:var(--green); font-size:0.88rem;">
+        対応環境：モダンWebブラウザ（スマートフォン・タブレット対応）<br />
+        基本利用料：無料（アカウント登録30秒）
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="document.getElementById('guideModal').classList.remove('show')">
+        閉じる
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let umbrellaCount = 32;
+
+    function switchTab(tabKey, btn) {
+      document.querySelectorAll('.app-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabKey).classList.add('active');
+    }
+
+    function waveUmbrella() {
+      umbrellaCount += 1;
+      const el = document.getElementById('umbrella-count');
+      el.textContent = umbrellaCount;
+      el.style.display = 'inline-block';
+      el.style.transform = 'scale(1.28)';
+      setTimeout(() => {
+        el.style.transform = 'scale(1)';
+      }, 160);
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    }
+
+    function openGuideModal() {
+      document.getElementById('guideModal').classList.add('show');
+    }
+
+    function closeGuideModal(e) {
+      if (e.target.id === 'guideModal') {
+        document.getElementById('guideModal').classList.remove('show');
+      }
+    }
+  </script>
+</body>
+</html>
